@@ -1,0 +1,501 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  border: none;
+}
+
+.app-page {
+  min-height: 100vh;
+  padding: 32px;
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.35), transparent 35%),
+    linear-gradient(135deg, #0f172a 0%, #111827 55%, #1e293b 100%);
+}
+
+.hero-card {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.mission-card {
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(30, 41, 59, 0.86);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mission-card.available {
+  cursor: pointer;
+}
+
+.mission-card.available:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+}
+
+.mission-card.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mission-card.completed {
+  background: linear-gradient(135deg, #14532d, #166534);
+  border-color: rgba(134, 239, 172, 0.55);
+}
+
+.badge-card {
+  border: 1px solid #facc15;
+  background: linear-gradient(135deg, #713f12, #92400e);
+  border-radius: 18px;
+  padding: 14px 16px;
+  font-weight: bold;
+}
+
+.primary-button {
+  background: #2563eb;
+  color: white;
+  border-radius: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.secondary-button {
+  background: #334155;
+  color: white;
+  border-radius: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.option-button {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 14px;
+  background: #1e293b;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.option-button:hover {
+  background: #2563eb;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 14px;
+  background: #334155;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #facc15, #22c55e);
+}
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top, rgba(37, 99, 235, 0.35), transparent 34%),
+    linear-gradient(135deg, #0f172a, #111827, #1e293b);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+}
+
+.login-badge {
+  display: inline-block;
+  background: rgba(250, 204, 21, 0.14);
+  color: #fde68a;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.login-card h1 {
+  margin: 0 0 12px;
+  font-size: 34px;
+}
+
+.login-subtitle {
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.login-card label {
+  display: block;
+  margin: 14px 0 6px;
+  color: #e2e8f0;
+  font-weight: bold;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #020617;
+  color: white;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: #60a5fa;
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 22px;
+  font-weight: bold;
+}
+
+.login-error {
+  margin-top: 16px;
+  color: #fca5a5;
+}
+.mission-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.mission-header h1 {
+  margin: 0;
+}
+
+.mission-header p {
+  margin: 4px 0 0;
+  color: #cbd5e1;
+}
+
+.mission-briefing-label {
+  display: inline-block;
+  background: rgba(37, 99, 235, 0.18);
+  color: #bfdbfe;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 999px;
+  padding: 6px 12px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.mission-briefing {
+  color: #e2e8f0;
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+.question-title {
+  margin-top: 24px;
+  margin-bottom: 20px;
+  line-height: 1.35;
+}
+
+.options-list {
+  margin-top: 18px;
+}
+.feedback-card {
+  margin-top: 24px;
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.feedback-card.correct {
+  background: linear-gradient(135deg, rgba(20, 83, 45, 0.95), rgba(22, 101, 52, 0.95));
+  border-color: rgba(134, 239, 172, 0.6);
+}
+
+.feedback-card.incorrect {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.95), rgba(153, 27, 27, 0.95));
+  border-color: rgba(252, 165, 165, 0.6);
+}
+
+.feedback-card h2 {
+  margin-top: 0;
+}
+
+.feedback-card p {
+  color: #e2e8f0;
+}
+.mission-complete-card {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.complete-icon {
+  font-size: 64px;
+  margin-bottom: 12px;
+}
+.leaderboard-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  margin-top: 16px;
+}
+
+.leaderboard-table thead th {
+  color: #fde68a;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 12px;
+  text-align: left;
+}
+
+.leaderboard-table tbody tr {
+  background: rgba(30, 41, 59, 0.88);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.leaderboard-table tbody td {
+  padding: 16px 12px;
+  border-bottom: none;
+}
+
+.leaderboard-table tbody tr td:first-child {
+  border-radius: 14px 0 0 14px;
+  font-weight: bold;
+  color: #facc15;
+}
+
+.leaderboard-table tbody tr td:last-child {
+  border-radius: 0 14px 14px 0;
+}
+
+.current-user-row {
+  background: rgba(37, 99, 235, 0.35) !important;
+}
+
+.badge-unlocked-box {
+  margin: 24px auto;
+  padding: 20px;
+  border-radius: 22px;
+  max-width: 460px;
+  background: linear-gradient(135deg, #713f12, #b45309);
+  border: 1px solid rgba(250, 204, 21, 0.7);
+  box-shadow: 0 18px 45px rgba(250, 204, 21, 0.18);
+}
+
+.badge-unlocked-box h2 {
+  margin-top: 0;
+  color: #fde68a;
+}
+
+.rules-list {
+  margin-top: 16px;
+  padding-left: 20px;
+  color: #e2e8f0;
+}
+
+.rules-list li {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+
+  .app-page {
+    padding: 16px;
+  }
+
+  .hero-card {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .mission-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .login-card {
+    padding: 24px;
+  }
+
+  .login-card h1 {
+    font-size: 28px;
+  }
+
+  .leaderboard-table {
+    font-size: 14px;
+  }
+
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 10px 8px;
+  }
+
+  .badge-card {
+    width: 100%;
+  }
+
+  .option-button {
+    font-size: 15px;
+  }
+
+  .question-title {
+    font-size: 24px;
+  }
+
+  .complete-icon {
+    font-size: 52px;
+  }
+}
+
+.mobile-leaderboard {
+  display: none;
+}
+
+.mobile-rank-card {
+  background: rgba(30, 41, 59, 0.92);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.mobile-rank-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #fde68a;
+  font-weight: bold;
+}
+
+.mobile-rank-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.mobile-rank-card p {
+  margin: 6px 0;
+  color: #e2e8f0;
+}
+
+@media (max-width: 768px) {
+
+  .desktop-leaderboard {
+    display: none;
+  }
+
+  .leaderboard-table thead {
+    display: none;
+  }
+
+  .mobile-leaderboard {
+    display: block;
+  }
+}
+
+.admin-search {
+  width: 100%;
+  max-width: 420px;
+  margin: 12px 0 20px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #020617;
+  color: white;
+  outline: none;
+}
+
+.admin-search:focus {
+  border-color: #60a5fa;
+}
+
+.mission-icon {
+  font-size: 26px;
+  margin-right: 6px;
+}
+
+.feedback-message {
+  background: rgba(15, 23, 42, 0.45);
+  border-radius: 14px;
+  padding: 14px;
+  line-height: 1.5;
+}
+
+.mission-debrief {
+  margin: 28px auto;
+  padding: 22px;
+  border-radius: 22px;
+  max-width: 700px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  text-align: left;
+}
+
+.mission-debrief h3 {
+  margin-top: 0;
+  color: #93c5fd;
+}
+
+.mission-debrief p {
+  line-height: 1.7;
+  color: #e2e8f0;
+}
+
+.login-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.logo-img {
+  height: 60px;
+  object-fit: contain;
+}
